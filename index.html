@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Selamat Ulang Tahun, Yolla!</title>
+<style>
+:root{--bg:#fff4ee;--bg2:#ffe0e8;--card:#ffffffd9;--text:#3b2230;--muted:#8a6475;--accent:#e8557a;--accent2:#f5a623;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1219;--bg2:#2e1a28;--card:#2a1824d9;--text:#fbeaf0;--muted:#c79bb0;--accent:#ff7a9c;--accent2:#ffc04d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1d1219;--bg2:#2e1a28;--card:#2a1824d9;--text:#fbeaf0;--muted:#c79bb0;--accent:#ff7a9c;--accent2:#ffc04d;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 16px;font-family:"Poppins",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text);background:linear-gradient(160deg,var(--bg),var(--bg2));overflow-x:hidden}
+.card{position:relative;width:100%;max-width:420px;text-align:center;background:var(--card);border-radius:28px;padding:36px 24px 32px;box-shadow:0 20px 50px #e8557a26;backdrop-filter:blur(8px)}
+.photo{width:170px;height:170px;margin:0 auto 22px;border-radius:50%;padding:5px;background:conic-gradient(var(--accent),var(--accent2),var(--accent))}
+.photo>div{width:100%;height:100%;border-radius:50%;background:var(--bg2);display:flex;align-items:center;justify-content:center;font-size:64px;font-weight:700;color:var(--accent);overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover}
+.small{margin:0;font-size:14px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+h1{margin:8px 0 4px;font-size:30px;line-height:1.2;color:var(--accent)}
+h2{margin:0 0 18px;font-size:20px;font-weight:600}
+p.msg{margin:0 0 24px;font-size:15px;line-height:1.7;color:var(--muted)}
+button{font:inherit;font-weight:600;border:0;border-radius:999px;padding:13px 26px;color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent2));cursor:pointer;box-shadow:0 8px 20px #e8557a40}
+button:active{transform:scale(.97)}
+.cake{font-size:44px;margin-bottom:6px}
+.wish{min-height:48px;margin-top:20px;font-size:15px;font-weight:600;color:var(--text)}
+.c{position:fixed;top:-20px;width:10px;height:14px;border-radius:2px;pointer-events:none;animation:fall linear forwards;z-index:9}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.9}}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="cake">🎂</div>
+  <div class="photo"><div id="ph">Y</div></div>
+  <p class="small">Selamat Ulang Tahun</p>
+  <h1>Yolla Dea Anggarani</h1>
+  <h2>Hari ini harinya kamu! 🎉</h2>
+  <p class="msg">Semoga di usia yang baru ini kamu selalu sehat, bahagia, dikelilingi orang-orang baik, dan semua impianmu satu per satu jadi nyata. Terima kasih sudah jadi pribadi yang menyenangkan. Have the best day ever!</p>
+  <button id="b">Tiup Lilin 🕯️</button>
+  <div class="wish" id="w"></div>
+</main>
+<script>
+var wishes=["Semoga panjang umur dan sehat selalu 🙏","Semoga semua cita-citamu tercapai ✨","Semoga selalu dikelilingi kebahagiaan 💖","Semoga rezekinya lancar dan berkah 🌟"];
+var n=0;
+function boom(){
+  var cols=["#e8557a","#f5a623","#6fcf97","#56ccf2","#bb6bd9"];
+  for(var i=0;i<60;i++){
+    var d=document.createElement("div");d.className="c";
+    d.style.left=Math.random()*100+"vw";
+    d.style.background=cols[i%cols.length];
+    d.style.animationDuration=(2+Math.random()*2.5)+"s";
+    d.style.animationDelay=(Math.random()*.6)+"s";
+    document.body.appendChild(d);
+    setTimeout(function(x){x.remove()},5500,d);
+  }
+}
+document.getElementById("b").addEventListener("click",function(){
+  boom();
+  document.getElementById("w").textContent=wishes[n%wishes.length];
+  n++;
+});
+setTimeout(boom,400);
+</script>
+</body>
+</html>
